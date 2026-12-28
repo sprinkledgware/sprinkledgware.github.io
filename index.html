@@ -120,16 +120,17 @@ h2{font-size:clamp(3.2rem,9vw,5.5rem)}
     <div><h3>Rochel Katz</h3><a class="btn alt" href="tel:07368606076">07368 606 076</a></div>
    </div>
   </div>
-  <form id="cf" action="https://formsubmit.co/sprinkledgware@gmail.com" method="POST">
+  <form id="cf" action="https://api.web3forms.com/submit" method="POST">
    <label>First name<input name="First name" autocomplete="given-name" required></label>
    <label>Last name<input name="Last name" autocomplete="family-name" required></label>
    <label class="wide">Email<input type="email" name="email" autocomplete="email" required></label>
-   <label class="wide">Subject<input name="Subject" required></label>
+   <label class="wide">Subject<input name="Topic" required></label>
    <label class="wide">Message<textarea name="Message" rows="6" required></textarea></label>
-   <input type="hidden" name="_subject" value="New message from the Sprinkl website">
-   <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+   <input type="hidden" name="access_key" value="75ad01d3-1396-43d9-ac0c-45bbd4ae3247">
+   <input type="hidden" name="subject" value="New message from the Sprinkl website">
+   <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
    <small class="wide">We only use your details to reply. Please don’t include private information about a child.</small>
-   <div class="wide"><button class="btn" type="submit">Send</button></div>
+   <div class="wide"><button class="btn" type="submit">Send</button><p id="cf-note" aria-live="polite"></p></div>
   </form>
  </div>
 </section>
@@ -197,6 +198,18 @@ nav .logo{width:clamp(150px,22vw,230px)}
 #cf .wide{grid-column:1/-1}
 #cf input,#cf textarea{display:block;width:100%;margin-top:.3rem;padding:.75rem 1rem;font:inherit;color:var(--ink);background:var(--card);border:2px solid rgba(255,82,145,.45);border-radius:14px}
 @media(max-width:500px){#cf label{grid-column:1/-1}}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}
+.rings .ring{width:100%}
+@media(max-width:700px){.rings{grid-template-columns:minmax(0,330px)}}
 </style>
+<script>
+(()=>{const f=document.getElementById('cf'),n=document.getElementById('cf-note'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;n.textContent='Sending…';
+const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:c.signal});
+const d=await r.json();if(!d.success)throw 0;f.reset();n.textContent='Thank you, your message has been sent.'}
+catch(_){n.textContent='Sorry, your message didn’t send. Please email sprinkledgware@gmail.com instead.'}
+clearTimeout(t);b.disabled=false})})();
+</script>
 </body>
 </html>
